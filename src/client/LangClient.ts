@@ -1,8 +1,8 @@
 import { CoreClient, ICoreKernel } from '@grandlinex/core';
 import * as Path from 'path';
 import * as fs from 'fs';
-import { LangData } from '../lib/index.js';
-import GLang from '../class/GLang.js';
+import { LangData, LangMap } from '../lib/index.js';
+import { GLang } from '../class/GLang.js';
 import LangDb from '../db/LangDb.js';
 import Language from '../db/entity/Language.js';
 import Translation from '../db/entity/Translation.js';
@@ -91,7 +91,7 @@ export default class LangClient extends CoreClient<
   }
 
   async getCurTranslator(scopes?: string[]): Promise<GLang> {
-    return new GLang(await this.getCur(scopes), this);
+    return new GLang(await this.getCur(scopes));
   }
 
   async getLangList(): Promise<{ code: string; label: string }[]> {
@@ -103,44 +103,57 @@ export default class LangClient extends CoreClient<
     );
   }
 
-  async loadLangFromFolder(path: string, scope = 'default'): Promise<void> {
+  async loadLangFromFolder(path: string): Promise<void> {
     const info = fs.statSync(path);
     const db = this.getModule().getDb();
     this.debug(path);
     if (info.isDirectory()) {
-      const el = fs.readdirSync(path, {
+      const langs = fs.readdirSync(path, {
         withFileTypes: true,
       });
-      for (const item of el) {
-        this.debug(item.name);
-        if (item.isFile() && item.name.endsWith('.json')) {
-          const file = item.name.split('.')[0];
-          const name = file.split('-')[1];
-          const code = file.split('-')[0];
+
+      for (const lang of langs) {
+        if (lang.isDirectory()) {
+          const code = lang.name;
           const langExist = await db.lang.getObjById(code);
           if (langExist) {
-            this.log(`skip lang: ${code}-${name}`);
+            this.log(`skip lang: ${code}`);
           } else {
-            const lang = await db.lang.createObject(
-              new Language({ code, label: name }),
+            const language = await db.lang.createObject(
+              new Language({ code, label: LangMap[code] || 'Unknown' }),
             );
-            const stream = fs.readFileSync(Path.join(path, item.name), {
-              encoding: 'utf-8',
+            const el = fs.readdirSync(Path.join(path, lang.name), {
+              withFileTypes: true,
             });
-            const json = JSON.parse(stream);
-            const keys = Object.keys(json);
-            for (const key of keys) {
-              await db.translations.createObject(
-                new Translation({
-                  key,
-                  scope,
-                  value: json[key],
-                  t_lang: lang.e_id,
-                }),
-              );
+            for (const item of el) {
+              this.debug(item.name);
+              if (item.isFile() && item.name.endsWith('.json')) {
+                const scope = item.name.split('.')[0];
+
+                const stream = fs.readFileSync(
+                  Path.join(path, lang.name, item.name),
+                  {
+                    encoding: 'utf-8',
+                  },
+                );
+                const json = JSON.parse(stream);
+                const keys = Object.keys(json);
+                for (const key of keys) {
+                  await db.translations.createObject(
+                    new Translation({
+                      key,
+                      scope,
+                      value: json[key],
+                      t_lang: language.e_id,
+                    }),
+                  );
+                }
+                this.log(`load lang: ${code}`);
+              }
             }
-            this.log(`load lang: ${code}-${name}`);
           }
+        } else {
+          this.debug(`skip ${lang.name} because is not a folder`);
         }
       }
     } else {

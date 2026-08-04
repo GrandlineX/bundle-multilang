@@ -1,29 +1,72 @@
-import { CMap, CoreLogChannel } from '@grandlinex/core';
+// eslint-disable-next-line max-classes-per-file
+import { CMap } from '@grandlinex/core';
 import { LangData } from '../lib/index.js';
 
-export default class GLang {
+export class GlanScoped {
+  private readonly scope: string;
+
+  private readonly lang: GLang;
+
+  constructor(scope: string, lang: GLang) {
+    this.scope = scope;
+    this.lang = lang;
+  }
+
+  get(key: string): string {
+    return this.lang.get(`${this.scope}.${key}`);
+  }
+
+  btn(key: string): string {
+    return this.lang.get(`${this.scope}.button.${key}`);
+  }
+
+  lb(key: string): string {
+    return this.lang.get(`${this.scope}.label.${key}`);
+  }
+
+  insert(key: string, ...data: (string | number)[]): string {
+    return this.lang.insert(`${this.scope}.${key}`, ...data);
+  }
+}
+/**
+ * GLang class for managing language data.
+ */
+export class GLang {
   code: string;
 
-  map: Map<string, string>;
+  map: CMap<string, string>;
 
-  missing: Set<string>;
+  doneSet: Set<string>;
 
-  log?: CoreLogChannel;
+  missingSet: Set<string>;
 
-  constructor(langDat: LangData | null, log?: CoreLogChannel) {
-    this.log = log;
+  /**
+   * Creates an instance of GLang.
+   * @param langDat - The language data to load.
+   * @param isDev - Whether the instance is in development mode.
+   */
+  constructor(langDat: LangData | null) {
     this.code = '';
     this.map = new CMap<string, string>();
-    this.missing = new Set<string>();
+    this.doneSet = new Set<string>();
+    this.missingSet = new Set<string>();
+
     if (langDat) {
       this.loadLang(langDat);
     }
   }
 
+  /**
+   * Clears the language map.
+   */
   clear() {
     this.map.clear();
   }
 
+  /**
+   * Loads a language data object into the GLang instance.
+   * @param lang - The language data to load.
+   */
   loadLang(lang: LangData): void {
     this.code = lang.code;
     lang.data.forEach(({ key, value }) => {
@@ -31,22 +74,53 @@ export default class GLang {
     });
   }
 
-  get(key: string): string {
-    return this.translate(key);
+  /**
+   * Loads a development language object into the GLang instance.
+   * @param lang - The development language object to load, where keys are strings and values are translations.
+   */
+  loadDev(lang: Record<string, string>): void {
+    Object.keys(lang).forEach((key) => {
+      this.map.set(key, lang[key]);
+    });
   }
 
-  private translate(key: string): string {
-    if (this.map.has(key)) {
-      return this.map.get(key) || '';
+  /**
+   * Retrieves a translation for a given key.
+   * If the key is not found, it returns the key itself.
+   * @param key - The key to retrieve the translation for.
+   * @returns The translation string or the key if not found.
+   */
+  get(key: string): string {
+    const t = this.map.get(key);
+    if (!this.doneSet.has(key) && t !== undefined) {
+      this.doneSet.add(key);
+    }
+    if (!this.missingSet.has(key) && !t) {
+      this.missingSet.add(key);
     }
 
-    if (this.log) {
-      this.log.warn(`Missing translation: ${key}`);
-    } else {
-      console.warn(`Missing translation: ${key}`);
+    return t || key;
+  }
+
+  insert(key: string, ...data: (string | number)[]): string {
+    let t = this.map.get(key);
+    if (!this.doneSet.has(key) && t !== undefined) {
+      this.doneSet.add(key);
+    }
+    if (!this.missingSet.has(key) && !t) {
+      this.missingSet.add(key);
     }
 
-    this.missing.add(key);
-    return key;
+    if (!t) return key;
+
+    data.forEach((d, i) => {
+      t = t!.replaceAll(new RegExp(`\\$${i + 1}`, 'gm'), String(d));
+    });
+
+    return t;
+  }
+
+  scope(score: string) {
+    return new GlanScoped(score, this);
   }
 }
