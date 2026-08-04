@@ -23,16 +23,16 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">89.7% </span>
+                <span class="strong">88.88% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>61/68</span>
+                <span class='fraction'>64/72</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">75% </span>
+                <span class="strong">70.37% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>18/24</span>
+                <span class='fraction'>19/27</span>
             </div>
         
             
@@ -44,9 +44,9 @@
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">89.7% </span>
+                <span class="strong">88.88% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>61/68</span>
+                <span class='fraction'>64/72</span>
             </div>
         
             
@@ -235,10 +235,23 @@
 <a name='L170'></a><a href='#L170'>170</a>
 <a name='L171'></a><a href='#L171'>171</a>
 <a name='L172'></a><a href='#L172'>172</a>
-<a name='L173'></a><a href='#L173'>173</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">1x</span>
+<a name='L173'></a><a href='#L173'>173</a>
+<a name='L174'></a><a href='#L174'>174</a>
+<a name='L175'></a><a href='#L175'>175</a>
+<a name='L176'></a><a href='#L176'>176</a>
+<a name='L177'></a><a href='#L177'>177</a>
+<a name='L178'></a><a href='#L178'>178</a>
+<a name='L179'></a><a href='#L179'>179</a>
+<a name='L180'></a><a href='#L180'>180</a>
+<a name='L181'></a><a href='#L181'>181</a>
+<a name='L182'></a><a href='#L182'>182</a>
+<a name='L183'></a><a href='#L183'>183</a>
+<a name='L184'></a><a href='#L184'>184</a>
+<a name='L185'></a><a href='#L185'>185</a>
+<a name='L186'></a><a href='#L186'>186</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">1x</span>
@@ -348,10 +361,8 @@
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
@@ -362,6 +373,17 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">2x</span>
@@ -378,6 +400,10 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -410,8 +436,8 @@
 <span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import { CoreClient, ICoreKernel } from '@grandlinex/core';
 import * as Path from 'path';
 import * as fs from 'fs';
-import { LangData } from '../lib/index.js';
-import GLang from '../class/GLang.js';
+import { LangData, LangMap } from '../lib/index.js';
+import { GLang } from '../class/GLang.js';
 import LangDb from '../db/LangDb.js';
 import Language from '../db/entity/Language.js';
 import Translation from '../db/entity/Translation.js';
@@ -500,7 +526,7 @@ export default class LangClient extends CoreClient&lt;
   }
 &nbsp;
   async getCurTranslator(scopes?: string[]): Promise&lt;GLang&gt; {
-    return new GLang(await this.getCur(scopes), this);
+    return new GLang(await this.getCur(scopes));
   }
 &nbsp;
   async getLangList(): Promise&lt;{ code: string; label: string }[]&gt; {
@@ -512,44 +538,57 @@ export default class LangClient extends CoreClient&lt;
     );
   }
 &nbsp;
-  async loadLangFromFolder(path: string, scope = 'default'): Promise&lt;void&gt; {
+  async loadLangFromFolder(path: string): Promise&lt;void&gt; {
     const info = fs.statSync(path);
     const db = this.getModule().getDb();
     this.debug(path);
     if (info.isDirectory()) {
-      const el = fs.readdirSync(path, {
+      const langs = fs.readdirSync(path, {
         withFileTypes: true,
       });
-      for (const item of el) {
-        this.debug(item.name);
-        if (item.isFile() &amp;&amp; item.name.endsWith('.json')) {
-          const file = item.name.split('.')[0];
-          const name = file.split('-')[1];
-          const code = file.split('-')[0];
+&nbsp;
+      for (const lang of langs) {
+        if (lang.isDirectory()) {
+          const code = lang.name;
           const langExist = await db.lang.getObjById(code);
           <span class="missing-if-branch" title="if path not taken" >I</span>if (langExist) {
-<span class="cstat-no" title="statement not covered" >            this.log(`skip lang: ${code}-${name}`);</span>
+<span class="cstat-no" title="statement not covered" >            this.log(`skip lang: ${code}`);</span>
           } else {
-            const lang = await db.lang.createObject(
-              new Language({ code, label: name }),
+            const language = await db.lang.createObject(
+              new Language({ code, label: LangMap[code] || <span class="branch-1 cbranch-no" title="branch not covered" >'Unknown' </span>}),
             );
-            const stream = fs.readFileSync(Path.join(path, item.name), {
-              encoding: 'utf-8',
+            const el = fs.readdirSync(Path.join(path, lang.name), {
+              withFileTypes: true,
             });
-            const json = JSON.parse(stream);
-            const keys = Object.keys(json);
-            for (const key of keys) {
-              await db.translations.createObject(
-                new Translation({
-                  key,
-                  scope,
-                  value: json[key],
-                  t_lang: lang.e_id,
-                }),
-              );
+            for (const item of el) {
+              this.debug(item.name);
+              if (item.isFile() &amp;&amp; item.name.endsWith('.json')) {
+                const scope = item.name.split('.')[0];
+&nbsp;
+                const stream = fs.readFileSync(
+                  Path.join(path, lang.name, item.name),
+                  {
+                    encoding: 'utf-8',
+                  },
+                );
+                const json = JSON.parse(stream);
+                const keys = Object.keys(json);
+                for (const key of keys) {
+                  await db.translations.createObject(
+                    new Translation({
+                      key,
+                      scope,
+                      value: json[key],
+                      t_lang: language.e_id,
+                    }),
+                  );
+                }
+                this.log(`load lang: ${code}`);
+              }
             }
-            this.log(`load lang: ${code}-${name}`);
           }
+        } else <span class="missing-if-branch" title="else path not taken" >E</span>{
+<span class="cstat-no" title="statement not covered" >          this.debug(`skip ${lang.name} because is not a folder`);</span>
         }
       }
     } else <span class="missing-if-branch" title="else path not taken" >E</span>{
@@ -586,7 +625,7 @@ export default class LangClient extends CoreClient&lt;
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-06-02T10:05:23.520Z
+                at 2026-08-04T17:15:46.827Z
             </div>
         <script src="../../prettify.js"></script>
         <script>
