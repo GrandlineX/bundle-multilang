@@ -71,9 +71,9 @@ describe('TestDatabase', () => {
    test("translator",async ()=>{
      const client = mod.getClient()  as LangClient;
      const t= await client.getCurTranslator();
-     expect(t.get("test.key.first")).toBe("helloWorldEn")
-     expect(t.get("test.key.second")).toBe("helloWorldEn2")
-     expect(t.get("test.key.third")).toBe("test.key.third")
+     expect(t.get("default:test.key.first")).toBe("helloWorldEn")
+     expect(t.get("default:test.key.second")).toBe("helloWorldEn2")
+     expect(t.get("default:test.key.third")).toBe("default:test.key.third")
    })
      test("get all translation",async ()=>{
          const client = mod.getClient()  as LangClient;
@@ -83,24 +83,24 @@ describe('TestDatabase', () => {
    test("translator-default",async ()=>{
      const client = mod.getClient()  as LangClient;
      const t= await client.getCurTranslator(["default"]);
-     expect(t.get("test.key.first")).toBe("helloWorldEn")
-     expect(t.get("test.key.second")).toBe("helloWorldEn2")
-     expect(t.get("test.key.third")).toBe("test.key.third")
+     expect(t.get("default:test.key.first")).toBe("helloWorldEn")
+     expect(t.get("default:test.key.second")).toBe("helloWorldEn2")
+     expect(t.get("default:test.key.third")).toBe("default:test.key.third")
    })
    test("translator-missing",async ()=>{
      const client = mod.getClient()  as LangClient;
      const t= await client.getCurTranslator(["missing"]);
-     expect(t.get("test.key.first")).toBe("test.key.first")
-     expect(t.get("test.key.second")).toBe("test.key.second")
-     expect(t.get("test.key.third")).toBe("test.key.third")
+     expect(t.get("default:test.key.first")).toBe("default:test.key.first")
+     expect(t.get("default:test.key.second")).toBe("default:test.key.second")
+     expect(t.get("default:test.key.third")).toBe("default:test.key.third")
    })
    test("translator clear",async ()=>{
      const client = mod.getClient()  as LangClient;
      const t= await client.getCurTranslator();
      t.clear()
-     expect(t.get("test.key.first")).toBe("test.key.first")
-     expect(t.get("test.key.second")).toBe("test.key.second")
-     expect(t.get("test.key.third")).toBe("test.key.third")
+     expect(t.get("default:test.key.first")).toBe("default:test.key.first")
+     expect(t.get("default:test.key.second")).toBe("default:test.key.second")
+     expect(t.get("default:test.key.third")).toBe("default:test.key.third")
    })
  })
 
