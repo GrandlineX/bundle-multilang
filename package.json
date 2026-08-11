@@ -1,6 +1,6 @@
 {
   "name": "@grandlinex/bundle-multilang",
-  "version": "3.0.0-alpha.2",
+  "version": "3.0.0-alpha.3",
   "description": "",
   "type": "module",
   "exports": {
@@ -45,7 +45,7 @@
   },
   "license": "BSD-3-Clause",
   "peerDependencies": {
-    "@grandlinex/core": "3.0.0-alpha.2"
+    "@grandlinex/core": "3.0.0-alpha.3"
   },
   "devDependencies": {
     "@types/jest": "29.5.14",

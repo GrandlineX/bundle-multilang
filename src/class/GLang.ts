@@ -1,5 +1,4 @@
 // eslint-disable-next-line max-classes-per-file
-import { CMap } from '@grandlinex/core';
 import { LangData } from '../lib/index.js';
 
 export class GlanScoped {
@@ -34,7 +33,7 @@ export class GlanScoped {
 export class GLang {
   code: string;
 
-  map: CMap<string, string>;
+  map: Map<string, string>;
 
   doneSet: Set<string>;
 
@@ -47,10 +46,9 @@ export class GLang {
    */
   constructor(langDat: LangData | null) {
     this.code = '';
-    this.map = new CMap<string, string>();
+    this.map = new Map<string, string>();
     this.doneSet = new Set<string>();
     this.missingSet = new Set<string>();
-
     if (langDat) {
       this.loadLang(langDat);
     }
@@ -69,8 +67,12 @@ export class GLang {
    */
   loadLang(lang: LangData): void {
     this.code = lang.code;
-    lang.data.forEach(({ key, value }) => {
-      this.map.set(key, value);
+    lang.data.forEach(({ key, value, scope }) => {
+      if (scope) {
+        this.map.set(`${scope}:${key}`, value);
+      } else {
+        this.map.set(key, value);
+      }
     });
   }
 
