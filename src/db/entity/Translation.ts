@@ -3,7 +3,7 @@ import {
   CoreEntity,
   Entity,
   EntityColumn,
-  EProperties,
+  type EProperties,
 } from '@grandlinex/core';
 import Language from './Language.js';
 

@@ -1,4 +1,8 @@
-import { CoreBundleModule, ICoreKernel, IDataBase } from '@grandlinex/core';
+import {
+  CoreBundleModule,
+  type ICoreKernel,
+  type IDataBase,
+} from '@grandlinex/core';
 import LangClient from './client/LangClient.js';
 import LangDb from './db/LangDb.js';
 

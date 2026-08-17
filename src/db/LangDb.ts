@@ -1,4 +1,8 @@
-import { CoreDBPrefab, CoreEntityWrapper, IDataBase } from '@grandlinex/core';
+import {
+  CoreDBPrefab,
+  CoreEntityWrapper,
+  type IDataBase,
+} from '@grandlinex/core';
 import Translation from './entity/Translation.js';
 import Language from './entity/Language.js';
 

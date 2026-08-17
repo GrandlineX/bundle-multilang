@@ -6,4 +6,3 @@ export * from './lib/index.js';
 export * from './db/index.js';
 
 export { LangModule, LangClient };
-export default LangModule;

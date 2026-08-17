@@ -1,10 +1,14 @@
 import * as Path from 'path';
+import { expect ,describe ,test } from "vitest"
 import {
-    InMemDB, JestLib,
+    InMemDB
+} from '@grandlinex/core';
+import {
+    TestLib,
     setupDevKernel, TestContext,
     TestKernel,
-} from '@grandlinex/core';
-import LangModule, {LangClient} from "../index.js";
+} from '@grandlinex/core/dev';
+import  { LangModule, LangClient} from "../src";
 
 const appName = 'TestKernel';
 const appCode = 'tkernel';
@@ -35,7 +39,7 @@ describe('Clean start', () => {
         expect(kernel.getState()).toBe('running');
     });
 });
-JestLib.jestCore();
+TestLib.testCore();
 describe('TestDatabase', () => {
 
   test('get version', async () => {
@@ -104,5 +108,5 @@ describe('TestDatabase', () => {
    })
  })
 
-JestLib.jestEnd();
+TestLib.testEnd();
 

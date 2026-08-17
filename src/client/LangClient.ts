@@ -1,7 +1,7 @@
-import { CoreClient, ICoreKernel } from '@grandlinex/core';
+import { CoreClient, type ICoreKernel } from '@grandlinex/core';
 import * as Path from 'path';
 import * as fs from 'fs';
-import { LangData, LangMap } from '../lib/index.js';
+import { type LangData, LangMap } from '../lib';
 import { GLang } from '../class/GLang.js';
 import LangDb from '../db/LangDb.js';
 import Language from '../db/entity/Language.js';

@@ -1,5 +1,6 @@
 // eslint-disable-next-line max-classes-per-file
-import { LangData } from '../lib/index.js';
+// eslint-disable-next-line max-classes-per-file
+import type { LangData } from '../lib';
 
 export class GlanScoped {
   private readonly scope: string;
