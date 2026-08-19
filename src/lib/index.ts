@@ -6,7 +6,7 @@ type LangData = {
   label: string;
   data: TranslationType[];
 };
-export { TranslationType, LangData };
+export type { TranslationType, LangData };
 
 export const LangMap: Record<string, string> = {
   aa: 'Afar',
