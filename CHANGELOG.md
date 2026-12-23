@@ -1,7 +1,9 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
-## [Unreleased]
+## [4.0.0-alpha.1] - Unreleased
+### Changed
+- Breaking: needs exactly `@grandlinex/core` 4.0.0-alpha.1
 ### Fixed
 - README: the example passes the database that `LangModule` requires, and the
   translation format shows one folder per language.
