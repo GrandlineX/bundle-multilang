@@ -34,38 +34,64 @@ GrandLineX is an out-of-the-box server framework.
 | GLX_TRANSLATION_PATH | Path to translation *.json  files |
 
 
-## Install 
+## Install
+
+```sh
+npm install @grandlinex/bundle-multilang
+```
 
 ### Example
 
 ```typescript
+import { CoreKernel, InMemDB } from '@grandlinex/core';
+import { LangClient, LangModule } from '@grandlinex/bundle-multilang';
 
 class TestKernel extends CoreKernel<any> {
-  constructor(appName:string, appCode:string) {
-    super( { appName, appCode});
-    
+  constructor(appName: string, appCode: string) {
+    super({ appName, appCode });
+
     // ...
 
-    /** 
-     * optional set the root path for translations
-     * -> alternatively you can pass the path in  .env file GLX_TRANSLATION_PATH=$PATH
+    /**
+     * Set the root path for translations
+     * -> alternatively you can pass the path in the .env file GLX_TRANSLATION_PATH=$PATH
      */
-    const pathToTranslation=""; //  Set path to folder containing translation files
+    const pathToTranslation = '/path/to/translations';
     const store = this.getConfigStore();
-    store.set(LangClient.STORE_TRANSLATION_PATH,pathToTranslation)
+    store.set(LangClient.STORE_TRANSLATION_PATH, pathToTranslation);
 
-    
-    const defaultLangKey="en"; // Set the default lang key
-    this.addModule(new LangModule(this,defaultLangKey));
-    
+    /**
+     * Set the default language and the database for the translations
+     */
+    const defaultLangKey = 'en';
+    this.addModule(
+      new LangModule(this, defaultLangKey, (module) => new InMemDB(module)),
+    );
   }
 }
+```
 
+After the start, get a translator for the current language:
+
+```typescript
+const lang = kernel.getChildModule('lang') as LangModule;
+const translator = await lang.getClient().getCurTranslator();
+
+translator.get('default:test.key.first'); // helloWorldEn
 ```
 
 ### Translation format
 
-File naming $key-$name.json like en-English.json or de-German.json
+One folder per language, named after its code. Each JSON file in it is a scope,
+and the scope is the first part of the key.
+
+```text
+translations
+├── de
+│   └── default.json
+└── en
+    └── default.json
+```
 
 ```json
 {
@@ -73,6 +99,8 @@ File naming $key-$name.json like en-English.json or de-German.json
   "test.key.second": "helloWorld2En"
 }
 ```
+
+The files are read once, when the database is new.
 
 ## Documentation
 - [Documentation](https://grandlinex.github.io/bundle-multilang/)
