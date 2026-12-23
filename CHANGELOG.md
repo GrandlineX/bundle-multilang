@@ -4,6 +4,7 @@ All notable changes to this project will be documented in this file.
 ## [4.0.0-alpha.1] - Unreleased
 ### Changed
 - Breaking: needs exactly `@grandlinex/core` 4.0.0-alpha.1
+- The README describes installation, use and settings, and links to the new documentation
 ### Fixed
 - README: the example passes the database that `LangModule` requires, and the
   translation format shows one folder per language.

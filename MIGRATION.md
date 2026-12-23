@@ -1,5 +1,11 @@
 # Migration
 
+## From 3.0 to 4.0
+
+Update `@grandlinex/core` and this bundle together, they need the same version. The bundle
+stays as it is. Changes to the database behind it are in
+[the migration of `core`](https://github.com/GrandlineX/core/blob/master/MIGRATION.md).
+
 ## From 2.0 to 3.0
 
 Update `@grandlinex/core` to 3.0.0 as well. The changes of `core` apply as well, see its

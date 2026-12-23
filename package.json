@@ -1,7 +1,7 @@
 {
   "name": "@grandlinex/bundle-multilang",
   "version": "4.0.0-alpha.1",
-  "description": "",
+  "description": "Translations from JSON files for GrandLineX",
   "type": "module",
   "exports": {
     ".": {
@@ -65,6 +65,13 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/GrandlineX/bundle-multilang"
+    "url": "git+https://github.com/GrandlineX/bundle-multilang.git"
+  },
+  "homepage": "https://www.grandlinex.com/docs/packages/bundle-multilang/",
+  "bugs": {
+    "url": "https://github.com/GrandlineX/bundle-multilang/issues"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

@@ -43,7 +43,6 @@ export class GLang {
   /**
    * Creates an instance of GLang.
    * @param langDat - The language data to load.
-   * @param isDev - Whether the instance is in development mode.
    */
   constructor(langDat: LangData | null) {
     this.code = '';
