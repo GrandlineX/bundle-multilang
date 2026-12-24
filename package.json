@@ -1,6 +1,6 @@
 {
   "name": "@grandlinex/bundle-multilang",
-  "version": "4.0.0-alpha.1",
+  "version": "4.0.0",
   "description": "Translations from JSON files for GrandLineX",
   "type": "module",
   "exports": {
@@ -42,7 +42,7 @@
   },
   "license": "BSD-3-Clause",
   "peerDependencies": {
-    "@grandlinex/core": "4.0.0-alpha.1"
+    "@grandlinex/core": "~4.0.0"
   },
   "devDependencies": {
     "@types/node": "24.13.3",

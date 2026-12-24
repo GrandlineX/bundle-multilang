@@ -1,15 +1,12 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
-## [Unreleased]
+## [4.0.0] - 2026-12-24
 ### Changed
-- The npm package no longer contains `MIGRATION.md`, it is in the repository
-
-## [4.0.0-alpha.1] - Unreleased
-### Changed
-- Breaking: needs exactly `@grandlinex/core` 4.0.0-alpha.1
+- Breaking: needs `@grandlinex/core` 4.0, any patch version
 - The README describes installation, use and settings, and links to the new documentation
 - The npm package no longer contains the settings of the build
+- The npm package no longer contains `MIGRATION.md`, it is in the repository
 ### Fixed
 - README: the example passes the database that `LangModule` requires, and the
   translation format shows one folder per language.
