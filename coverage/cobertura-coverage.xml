@@ -1,0 +1,395 @@
+<?xml version="1.0" ?>
+<!DOCTYPE coverage SYSTEM "http://cobertura.sourceforge.net/xml/coverage-04.dtd">
+<coverage lines-valid="138" lines-covered="110" line-rate="0.7970999999999999" branches-valid="72" branches-covered="44" branch-rate="0.6111" timestamp="1798075914138" complexity="0" version="0.1">
+  <sources>
+    <source>/home/runner/work/bundle-multilang/bundle-multilang</source>
+  </sources>
+  <packages>
+    <package name="src" line-rate="0.9411" branch-rate="0.5">
+      <classes>
+        <class name="LangModule.ts" filename="src/LangModule.ts" line-rate="0.9411" branch-rate="0.5">
+          <methods>
+            <method name="constructor" hits="1" signature="()V">
+              <lines>
+                <line number="18" hits="1"/>
+              </lines>
+            </method>
+            <method name="initModule" hits="1" signature="()V">
+              <lines>
+                <line number="30" hits="1"/>
+              </lines>
+            </method>
+            <method name="beforeServiceStart" hits="1" signature="()V">
+              <lines>
+                <line number="35" hits="1"/>
+              </lines>
+            </method>
+            <method name="initBundleModule" hits="1" signature="()V">
+              <lines>
+                <line number="51" hits="1"/>
+              </lines>
+            </method>
+          </methods>
+          <lines>
+            <line number="25" hits="1" branch="false"/>
+            <line number="26" hits="1" branch="false"/>
+            <line number="27" hits="1" branch="false"/>
+            <line number="31" hits="1" branch="false"/>
+            <line number="32" hits="1" branch="false"/>
+            <line number="36" hits="1" branch="false"/>
+            <line number="37" hits="1" branch="false"/>
+            <line number="38" hits="1" branch="false"/>
+            <line number="39" hits="1" branch="true" condition-coverage="50% (1/2)"/>
+            <line number="40" hits="1" branch="false"/>
+            <line number="41" hits="1" branch="true" condition-coverage="50% (1/2)"/>
+            <line number="42" hits="0" branch="false"/>
+            <line number="44" hits="1" branch="false"/>
+            <line number="45" hits="1" branch="false"/>
+            <line number="46" hits="1" branch="false"/>
+            <line number="48" hits="1" branch="false"/>
+            <line number="52" hits="1" branch="false"/>
+          </lines>
+        </class>
+        <class name="index.ts" filename="src/index.ts" line-rate="1" branch-rate="1">
+          <methods>
+          </methods>
+          <lines>
+          </lines>
+        </class>
+      </classes>
+    </package>
+    <package name="src.class" line-rate="0.4722" branch-rate="0.5">
+      <classes>
+        <class name="GLang.ts" filename="src/class/GLang.ts" line-rate="0.4722" branch-rate="0.5">
+          <methods>
+            <method name="constructor" hits="0" signature="()V">
+              <lines>
+                <line number="10" hits="0"/>
+              </lines>
+            </method>
+            <method name="get" hits="0" signature="()V">
+              <lines>
+                <line number="15" hits="0"/>
+              </lines>
+            </method>
+            <method name="btn" hits="0" signature="()V">
+              <lines>
+                <line number="19" hits="0"/>
+              </lines>
+            </method>
+            <method name="lb" hits="0" signature="()V">
+              <lines>
+                <line number="23" hits="0"/>
+              </lines>
+            </method>
+            <method name="insert" hits="0" signature="()V">
+              <lines>
+                <line number="27" hits="0"/>
+              </lines>
+            </method>
+            <method name="constructor_2" hits="4" signature="()V">
+              <lines>
+                <line number="47" hits="4"/>
+              </lines>
+            </method>
+            <method name="clear" hits="1" signature="()V">
+              <lines>
+                <line number="60" hits="1"/>
+              </lines>
+            </method>
+            <method name="loadLang" hits="4" signature="()V">
+              <lines>
+                <line number="68" hits="4"/>
+              </lines>
+            </method>
+            <method name="(anonymous_8)" hits="6" signature="()V">
+              <lines>
+                <line number="70" hits="6"/>
+              </lines>
+            </method>
+            <method name="loadDev" hits="0" signature="()V">
+              <lines>
+                <line number="83" hits="0"/>
+              </lines>
+            </method>
+            <method name="(anonymous_10)" hits="0" signature="()V">
+              <lines>
+                <line number="84" hits="0"/>
+              </lines>
+            </method>
+            <method name="get_2" hits="12" signature="()V">
+              <lines>
+                <line number="95" hits="12"/>
+              </lines>
+            </method>
+            <method name="insert_2" hits="0" signature="()V">
+              <lines>
+                <line number="107" hits="0"/>
+              </lines>
+            </method>
+            <method name="(anonymous_13)" hits="0" signature="()V">
+              <lines>
+                <line number="118" hits="0"/>
+              </lines>
+            </method>
+            <method name="scope" hits="0" signature="()V">
+              <lines>
+                <line number="125" hits="0"/>
+              </lines>
+            </method>
+          </methods>
+          <lines>
+            <line number="11" hits="0" branch="false"/>
+            <line number="12" hits="0" branch="false"/>
+            <line number="16" hits="0" branch="false"/>
+            <line number="20" hits="0" branch="false"/>
+            <line number="24" hits="0" branch="false"/>
+            <line number="28" hits="0" branch="false"/>
+            <line number="48" hits="4" branch="false"/>
+            <line number="49" hits="4" branch="false"/>
+            <line number="50" hits="4" branch="false"/>
+            <line number="51" hits="4" branch="false"/>
+            <line number="52" hits="4" branch="true" condition-coverage="50% (1/2)"/>
+            <line number="53" hits="4" branch="false"/>
+            <line number="61" hits="1" branch="false"/>
+            <line number="69" hits="4" branch="false"/>
+            <line number="70" hits="4" branch="false"/>
+            <line number="71" hits="6" branch="true" condition-coverage="50% (1/2)"/>
+            <line number="72" hits="6" branch="false"/>
+            <line number="74" hits="0" branch="false"/>
+            <line number="84" hits="0" branch="false"/>
+            <line number="85" hits="0" branch="false"/>
+            <line number="96" hits="12" branch="false"/>
+            <line number="97" hits="12" branch="true" condition-coverage="100% (4/4)"/>
+            <line number="98" hits="4" branch="false"/>
+            <line number="100" hits="12" branch="true" condition-coverage="100% (4/4)"/>
+            <line number="101" hits="8" branch="false"/>
+            <line number="104" hits="12" branch="true" condition-coverage="100% (2/2)"/>
+            <line number="108" hits="0" branch="false"/>
+            <line number="109" hits="0" branch="true" condition-coverage="0% (0/4)"/>
+            <line number="110" hits="0" branch="false"/>
+            <line number="112" hits="0" branch="true" condition-coverage="0% (0/4)"/>
+            <line number="113" hits="0" branch="false"/>
+            <line number="116" hits="0" branch="true" condition-coverage="0% (0/2)"/>
+            <line number="118" hits="0" branch="false"/>
+            <line number="119" hits="0" branch="false"/>
+            <line number="122" hits="0" branch="false"/>
+            <line number="126" hits="0" branch="false"/>
+          </lines>
+        </class>
+      </classes>
+    </package>
+    <package name="src.client" line-rate="0.875" branch-rate="0.5882000000000001">
+      <classes>
+        <class name="LangClient.ts" filename="src/client/LangClient.ts" line-rate="0.875" branch-rate="0.5882000000000001">
+          <methods>
+            <method name="hasLang" hits="8" signature="()V">
+              <lines>
+                <line number="21" hits="8"/>
+              </lines>
+            </method>
+            <method name="getAllTranslation" hits="1" signature="()V">
+              <lines>
+                <line number="25" hits="1"/>
+              </lines>
+            </method>
+            <method name="getLang" hits="5" signature="()V">
+              <lines>
+                <line number="37" hits="5"/>
+              </lines>
+            </method>
+            <method name="getDefault" hits="1" signature="()V">
+              <lines>
+                <line number="75" hits="1"/>
+              </lines>
+            </method>
+            <method name="getCur" hits="4" signature="()V">
+              <lines>
+                <line number="79" hits="4"/>
+              </lines>
+            </method>
+            <method name="getCurTranslator" hits="4" signature="()V">
+              <lines>
+                <line number="93" hits="4"/>
+              </lines>
+            </method>
+            <method name="getLangList" hits="1" signature="()V">
+              <lines>
+                <line number="97" hits="1"/>
+              </lines>
+            </method>
+            <method name="(anonymous_7)" hits="2" signature="()V">
+              <lines>
+                <line number="98" hits="2"/>
+              </lines>
+            </method>
+            <method name="loadLangFromFolder" hits="1" signature="()V">
+              <lines>
+                <line number="106" hits="1"/>
+              </lines>
+            </method>
+            <method name="setDbLang" hits="1" signature="()V">
+              <lines>
+                <line number="165" hits="1"/>
+              </lines>
+            </method>
+            <method name="getDbLang" hits="2" signature="()V">
+              <lines>
+                <line number="174" hits="2"/>
+              </lines>
+            </method>
+          </methods>
+          <lines>
+            <line number="17" hits="1" branch="false"/>
+            <line number="19" hits="1" branch="false"/>
+            <line number="22" hits="8" branch="false"/>
+            <line number="26" hits="1" branch="false"/>
+            <line number="27" hits="1" branch="false"/>
+            <line number="41" hits="5" branch="false"/>
+            <line number="42" hits="5" branch="false"/>
+            <line number="43" hits="5" branch="true" condition-coverage="50% (1/2)"/>
+            <line number="44" hits="0" branch="false"/>
+            <line number="46" hits="5" branch="false"/>
+            <line number="47" hits="5" branch="true" condition-coverage="100% (2/2)"/>
+            <line number="48" hits="3" branch="false"/>
+            <line number="54" hits="2" branch="false"/>
+            <line number="55" hits="2" branch="false"/>
+            <line number="66" hits="5" branch="false"/>
+            <line number="72" hits="5" branch="false"/>
+            <line number="76" hits="1" branch="false"/>
+            <line number="80" hits="4" branch="false"/>
+            <line number="81" hits="4" branch="true" condition-coverage="50% (1/2)"/>
+            <line number="82" hits="4" branch="false"/>
+            <line number="83" hits="4" branch="true" condition-coverage="75% (3/4)"/>
+            <line number="84" hits="4" branch="false"/>
+            <line number="85" hits="4" branch="true" condition-coverage="50% (1/2)"/>
+            <line number="86" hits="4" branch="false"/>
+            <line number="90" hits="0" branch="true" condition-coverage="0% (0/2)"/>
+            <line number="94" hits="4" branch="false"/>
+            <line number="98" hits="1" branch="false"/>
+            <line number="99" hits="2" branch="false"/>
+            <line number="107" hits="1" branch="false"/>
+            <line number="108" hits="1" branch="false"/>
+            <line number="109" hits="1" branch="false"/>
+            <line number="110" hits="1" branch="true" condition-coverage="50% (1/2)"/>
+            <line number="111" hits="1" branch="false"/>
+            <line number="115" hits="1" branch="false"/>
+            <line number="116" hits="2" branch="true" condition-coverage="50% (1/2)"/>
+            <line number="117" hits="2" branch="false"/>
+            <line number="118" hits="2" branch="false"/>
+            <line number="119" hits="2" branch="true" condition-coverage="50% (1/2)"/>
+            <line number="120" hits="0" branch="false"/>
+            <line number="122" hits="2" branch="false"/>
+            <line number="125" hits="2" branch="false"/>
+            <line number="128" hits="2" branch="false"/>
+            <line number="129" hits="2" branch="false"/>
+            <line number="130" hits="2" branch="true" condition-coverage="75% (3/4)"/>
+            <line number="131" hits="2" branch="false"/>
+            <line number="133" hits="2" branch="false"/>
+            <line number="139" hits="2" branch="false"/>
+            <line number="140" hits="2" branch="false"/>
+            <line number="141" hits="2" branch="false"/>
+            <line number="142" hits="4" branch="false"/>
+            <line number="151" hits="2" branch="false"/>
+            <line number="156" hits="0" branch="false"/>
+            <line number="160" hits="0" branch="false"/>
+            <line number="161" hits="0" branch="false"/>
+            <line number="166" hits="1" branch="false"/>
+            <line number="167" hits="1" branch="true" condition-coverage="75% (3/4)"/>
+            <line number="168" hits="1" branch="false"/>
+            <line number="170" hits="0" branch="false"/>
+            <line number="175" hits="2" branch="false"/>
+            <line number="177" hits="2" branch="true" condition-coverage="50% (1/2)"/>
+            <line number="178" hits="2" branch="false"/>
+            <line number="179" hits="2" branch="true" condition-coverage="50% (1/2)"/>
+            <line number="180" hits="2" branch="false"/>
+            <line number="183" hits="0" branch="false"/>
+          </lines>
+        </class>
+      </classes>
+    </package>
+    <package name="src.db" line-rate="1" branch-rate="1">
+      <classes>
+        <class name="LangDb.ts" filename="src/db/LangDb.ts" line-rate="1" branch-rate="1">
+          <methods>
+            <method name="constructor" hits="1" signature="()V">
+              <lines>
+                <line number="14" hits="1"/>
+              </lines>
+            </method>
+            <method name="initPrefabDB" hits="1" signature="()V">
+              <lines>
+                <line number="20" hits="1"/>
+              </lines>
+            </method>
+          </methods>
+          <lines>
+            <line number="15" hits="1" branch="false"/>
+            <line number="16" hits="1" branch="false"/>
+            <line number="17" hits="1" branch="false"/>
+            <line number="21" hits="1" branch="false"/>
+          </lines>
+        </class>
+        <class name="index.ts" filename="src/db/index.ts" line-rate="1" branch-rate="1">
+          <methods>
+          </methods>
+          <lines>
+          </lines>
+        </class>
+      </classes>
+    </package>
+    <package name="src.db.entity" line-rate="1" branch-rate="1">
+      <classes>
+        <class name="Language.ts" filename="src/db/entity/Language.ts" line-rate="1" branch-rate="1">
+          <methods>
+            <method name="constructor" hits="4" signature="()V">
+              <lines>
+                <line number="10" hits="4"/>
+              </lines>
+            </method>
+          </methods>
+          <lines>
+            <line number="3" hits="1" branch="false"/>
+            <line number="4" hits="1" branch="false"/>
+            <line number="5" hits="1" branch="false"/>
+            <line number="11" hits="4" branch="false"/>
+            <line number="12" hits="4" branch="true" condition-coverage="100% (2/2)"/>
+          </lines>
+        </class>
+        <class name="Translation.ts" filename="src/db/entity/Translation.ts" line-rate="1" branch-rate="1">
+          <methods>
+            <method name="constructor" hits="5" signature="()V">
+              <lines>
+                <line number="30" hits="5"/>
+              </lines>
+            </method>
+          </methods>
+          <lines>
+            <line number="10" hits="1" branch="false"/>
+            <line number="11" hits="1" branch="false"/>
+            <line number="12" hits="1" branch="false"/>
+            <line number="17" hits="1" branch="false"/>
+            <line number="22" hits="1" branch="false"/>
+            <line number="27" hits="1" branch="false"/>
+            <line number="31" hits="5" branch="false"/>
+            <line number="32" hits="5" branch="true" condition-coverage="100% (2/2)"/>
+            <line number="33" hits="5" branch="true" condition-coverage="100% (2/2)"/>
+            <line number="34" hits="5" branch="true" condition-coverage="100% (2/2)"/>
+            <line number="35" hits="5" branch="true" condition-coverage="100% (2/2)"/>
+          </lines>
+        </class>
+      </classes>
+    </package>
+    <package name="src.lib" line-rate="1" branch-rate="1">
+      <classes>
+        <class name="index.ts" filename="src/lib/index.ts" line-rate="1" branch-rate="1">
+          <methods>
+          </methods>
+          <lines>
+            <line number="11" hits="1" branch="false"/>
+          </lines>
+        </class>
+      </classes>
+    </package>
+  </packages>
+</coverage>
